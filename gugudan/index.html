@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌈 팡팡! 신나는 구구단 🚀</title>
+    <!-- 구글 폰트 Jua 적용 -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti 라이브러리 (폭죽 효과) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 헤더 -->
+        <header>
+            <h1 class="rainbow-text">🌈 팡팡! 신나는 구구단 🚀</h1>
+            <p class="subtitle">어떤 놀이를 해볼까? 🤩</p>
+        </header>
+
+        <!-- 탭 메뉴 -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="learning">📚 구구단 보기</button>
+            <button class="tab-btn" data-tab="quiz">🎮 퀴즈 맞추기</button>
+            <button class="tab-btn" data-tab="stickers">🏅 칭찬 스티커</button>
+        </nav>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main>
+            <!-- 1. 학습 모드 -->
+            <section id="learning" class="tab-content active">
+                <div class="number-selector">
+                    <h2>몇 단을 볼까요? 👀</h2>
+                    <div class="button-grid" id="learning-buttons">
+                        <!-- JS에서 동적으로 생성됨 (2~9단) -->
+                    </div>
+                </div>
+                <div id="learning-display" class="learning-display hidden">
+                    <h2 id="current-dan-title" class="dan-title"></h2>
+                    <div id="table-container" class="table-container"></div>
+                </div>
+            </section>
+
+            <!-- 2. 퀴즈 모드 -->
+            <section id="quiz" class="tab-content">
+                <div class="quiz-container">
+                    <div class="score-board">
+                        <span>현재 점수: <strong id="quiz-score">0</strong>점 🌟</span>
+                    </div>
+                    <div class="question-box bouncy">
+                        <h2 id="quiz-question">구구단 퀴즈 준비!</h2>
+                    </div>
+                    <div class="options-grid" id="quiz-options">
+                        <button class="quiz-option" id="opt-1">-</button>
+                        <button class="quiz-option" id="opt-2">-</button>
+                        <button class="quiz-option" id="opt-3">-</button>
+                        <button class="quiz-option" id="opt-4">-</button>
+                    </div>
+                    <div id="feedback-message" class="feedback-message"></div>
+                    <button id="start-quiz-btn" class="action-btn">시작하기 🚀</button>
+                </div>
+            </section>
+
+            <!-- 3. 스티커판 -->
+            <section id="stickers" class="tab-content">
+                <div class="stickers-container">
+                    <h2>👏 나의 칭찬 스티커 모음집 👏</h2>
+                    <p>퀴즈를 5문제 맞출 때마다 스티커가 생겨요!</p>
+                    <div id="sticker-board" class="sticker-board">
+                        <!-- 스티커들이 이곳에 표시됨 -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

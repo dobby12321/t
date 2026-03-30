@@ -1,0 +1,258 @@
+/* 기본 설정: Jua 폰트 적용 및 문서 배경색 지정 (연노랑) */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Jua', sans-serif;
+    background-color: #fff9c4; /* 연한 노랑 배경 */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: radial-gradient(circle, #fffdf2 20%, transparent 20%),
+                      radial-gradient(circle, #fffdf2 20%, transparent 20%);
+    background-size: 50px 50px;
+    background-position: 0 0, 25px 25px;
+}
+
+.app-container {
+    background-color: white;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border: 5px solid #ffcc80;
+}
+
+/* 무지개 글씨 애니메이션 */
+@keyframes rainbow-text {
+    0% { color: #ff5252; }
+    20% { color: #ffb142; }
+    40% { color: #ffeaa7; text-shadow: 2px 2px 0 #cc8e35; }
+    60% { color: #55efc4; }
+    80% { color: #74b9ff; }
+    100% { color: #a29bfe; }
+}
+
+.rainbow-text {
+    font-size: 2.5rem;
+    animation: rainbow-text 5s infinite;
+    text-shadow: 2px 2px 0px #ccc;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* 탭 메뉴 */
+.tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    background: #f0f0f0;
+    border-radius: 50px;
+    padding: 5px;
+}
+
+.tab-btn {
+    flex: 1;
+    font-family: 'Jua', sans-serif;
+    font-size: 1.2rem;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s;
+    color: #888;
+}
+
+.tab-btn.active {
+    background: #ff7675;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 학습 모드 버튼들 */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.dan-btn {
+    font-family: 'Jua', sans-serif;
+    font-size: 1.5rem;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.dan-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 rgba(0,0,0,0.2);
+}
+
+.dan-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+}
+
+/* 구구단 표시 영역 */
+.learning-display {
+    margin-top: 20px;
+    padding: 20px;
+    background: #fafafa;
+    border-radius: 20px;
+    border: 3px dashed #ccc;
+}
+.hidden { display: none; }
+
+.dan-title {
+    font-size: 2rem;
+    color: #ff4757;
+    margin-bottom: 15px;
+    animation: bounce 1s infinite alternate;
+}
+
+.table-row {
+    font-size: 1.5rem;
+    margin: 5px 0;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* 퀴즈 모드 */
+.score-board {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: #ff9f43;
+}
+
+.question-box {
+    background: #74b9ff;
+    color: white;
+    font-size: 2.5rem;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 0 #0984e3;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.quiz-option {
+    font-family: 'Jua', sans-serif;
+    font-size: 2rem;
+    padding: 20px;
+    border: none;
+    border-radius: 15px;
+    background: #00cec9;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #00b894;
+    transition: transform 0.1s;
+}
+
+.quiz-option:active {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 #00b894;
+}
+
+.action-btn {
+    font-family: 'Jua', sans-serif;
+    font-size: 1.5rem;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    background: #fdcb6e;
+    color: #2d3436;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #e1b12c;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    transform: scale(1.05);
+}
+
+.feedback-message {
+    font-size: 1.5rem;
+    margin: 15px 0;
+    min-height: 40px;
+}
+
+/* 통통 튀는 애니메이션 */
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+.bouncy {
+    animation: bounce 0.5s infinite alternate;
+}
+
+/* 스티커 판 */
+.stickers-container h2 {
+    color: #e84393;
+    margin-bottom: 10px;
+}
+
+.sticker-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+    background: #fff;
+    padding: 20px;
+    border: 3px dashed #00cec9;
+    border-radius: 20px;
+    min-height: 150px;
+}
+
+.sticker {
+    font-size: 2.5rem;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); }
+    80% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
